@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#5b55d9">
+<title>Bilimdon Kids — Challenge</title>
+<style>
+:root{--ink:#202044;--muted:#6d7090;--purple:#6258dc;--blue:#eaf0ff;--line:#e7e8f3;--green:#16845b;--red:#c34a57;--bg:#f7f8ff}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#f5f3ff,#f2f8ff 55%,#fff7f0);font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}
+.wrap{max-width:900px;margin:auto;padding:18px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px}.logo{width:48px;height:48px;border-radius:16px;background:linear-gradient(135deg,#6559df,#31a6c9);display:grid;place-items:center;color:white;font-size:25px;box-shadow:0 8px 20px #6258dc35}
+h1{font-size:clamp(23px,5vw,32px);margin:0}.sub{color:var(--muted);font-size:13px}
+.pill{background:#fff;border:1px solid var(--line);padding:8px 12px;border-radius:99px;font-size:13px}
+.hero,.panel,.game-card{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 10px 30px #25245a0a}
+.hero{margin-top:18px;padding:20px;background:linear-gradient(120deg,#fff,#f2f1ff)}
+.hero h2{margin:0 0 7px;font-size:22px}.hero p{margin:0;color:var(--muted);line-height:1.5}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:15px}.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;text-align:center}.stat strong{display:block;font-size:22px}.stat span{font-size:12px;color:var(--muted)}
+.section-title{margin:24px 2px 12px;font-size:19px}.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.game-card{padding:16px;text-align:left;cursor:pointer;color:inherit;transition:.15s;border:1px solid var(--line)}.game-card:active{transform:scale(.98)}.game-card:hover{border-color:#aaa5f2}
+.game-icon{font-size:28px}.game-card h3{margin:7px 0 4px;font-size:17px}.game-card p{margin:0;color:var(--muted);font-size:13px;line-height:1.4}.tag{display:inline-block;margin-top:10px;padding:5px 9px;background:#f1f0ff;color:#5148bd;border-radius:99px;font-size:11px}
+.panel{margin-top:18px;padding:18px;display:none}.panel.active{display:block}.game-head{display:flex;justify-content:space-between;gap:10px;align-items:center}.game-head h2{font-size:21px;margin:0}.question{font-size:19px;line-height:1.5;margin:20px 0 15px;font-weight:650}
+.answers{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px}.answer,.action{border:1px solid #dfe1f2;background:#f8f8ff;border-radius:14px;padding:13px;font-size:16px;color:var(--ink);cursor:pointer;font-weight:600}.answer:hover,.action:hover{border-color:var(--purple);background:#f0efff}.answer:disabled{cursor:default;opacity:.85}
+.feedback{margin-top:14px;padding:12px 14px;border-radius:13px;display:none;line-height:1.45}.feedback.show{display:block}.good{background:#e9f8f0;color:#126744}.bad{background:#fff0f0;color:#9b3540}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.action.primary{background:var(--purple);color:#fff;border-color:var(--purple)}.action.secondary{background:#fff}
+.progress{height:9px;background:#ececf6;border-radius:99px;overflow:hidden;margin-top:14px}.bar{height:100%;width:0;background:linear-gradient(90deg,#6258dc,#37a6c5);transition:width .25s}
+.small{font-size:12px;color:var(--muted)}.result{padding:18px;background:#f4f3ff;border-radius:17px;margin-top:14px}.result h3{margin:0 0 6px}.hidden{display:none!important}
+.memory-grid{display:grid;grid-template-columns:repeat(4,minmax(52px,1fr));gap:9px;max-width:390px;margin:14px auto}.mem{aspect-ratio:1;border:0;border-radius:14px;background:#e9eaff;font-size:27px;cursor:pointer}.mem.open{background:#fff4d9}.mem.done{background:#e4f7ed}
+input[type=text]{width:100%;padding:13px;border:1px solid #dfe1f2;border-radius:13px;font-size:16px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:25px 5px}
+@media(max-width:520px){.wrap{padding:13px}.stats{gap:7px}.stat{padding:10px 5px}.stat strong{font-size:19px}.panel{padding:14px}.question{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+ <div class="brand"><div class="logo">🧠</div><div><h1>Bilimdon Kids <span style="color:#6258dc">Challenge</span></h1><div class="sub">8–10 yosh • fikrlash va bilim mashqlari</div></div></div>
+ <div class="pill">⭐ <b id="totalStars">0</b> yulduz</div>
+</header>
+<section class="hero">
+ <h2>Salom, bilimdon! 🚀</h2>
+ <p>Bu bosqichda savollar biroz murakkabroq. Har bir o‘yinda diqqat, xotira, mantiq, matematika va o‘qib tushunish mashq qilinadi. Shoshilmay o‘yla va javobni tanla!</p>
+ <div class="stats">
+  <div class="stat"><strong id="played">0</strong><span>O‘ynalgan mashq</span></div>
+  <div class="stat"><strong id="correct">0</strong><span>To‘g‘ri javob</span></div>
+  <div class="stat"><strong id="rate">0%</strong><span>To‘g‘rilik</span></div>
+ </div>
+</section>
+<h2 class="section-title">🎮 O‘yinlardan birini tanla</h2>
+<div class="games" id="gameList">
+ <button class="game-card" onclick="startGame('logic')"><div class="game-icon">🔍</div><h3>1. Mantiqiy ketma-ketlik</h3><p>Qonuniyatni top va keyingi shakl yoki sonni aniqlagin.</p><span class="tag">Mantiq • 5 savol</span></button>
+ <button class="game-card" onclick="startGame('math')"><div class="game-icon">➗</div><h3>2. Matematik sarguzasht</h3><p>Ko‘paytirish, bo‘lish va ikki bosqichli masalalar.</p><span class="tag">Matematika • 5 savol</span></button>
+ <button class="game-card" onclick="startGame('read')"><div class="game-icon">📚</div><h3>3. Diqqat bilan o‘qi</h3><p>Matnni o‘qib, undagi ma’lumotlarga javob ber.</p><span class="tag">O‘qib tushunish • 5 savol</span></button>
+ <button class="game-card" onclick="startGame('memory')"><div class="game-icon">🧩</div><h3>4. Kuchli xotira</h3><p>Yashirilgan juft rasmlarni eslab top.</p><span class="tag">Xotira • 8 juft</span></button>
+ <button class="game-card" onclick="startGame('attention')"><div class="game-icon">🎯</div><h3>5. Diqqat detektivi</h3><p>Qator ichidan boshqalardan farq qiladigan belgini top.</p><span class="tag">Diqqat • 5 savol</span></button>
+ <button class="game-card" onclick="startGame('words')"><div class="game-icon">🔤</div><h3>6. So‘z ustasi</h3><p>So‘z ma’nosi, imlo va so‘z turkumlarini sinab ko‘r.</p><span class="tag">Til • 5 savol</span></button>
+ <button class="game-card" onclick="startGame('science')"><div class="game-icon">🌍</div><h3>7. Tabiat bilimdoni</h3><p>Tabiat, hayvonlar va kundalik ilmiy hodisalar.</p><span class="tag">Dunyoqarash • 5 savol</span></button>
+</div>
+<section class="panel" id="gamePanel">
+ <div class="game-head"><h2 id="gameTitle">O‘yin</h2><button class="action secondary" onclick="goHome()">✕ Yopish</button></div>
+ <div class="progress"><div class="bar" id="bar"></div></div>
+ <div class="small" id="counter" style="margin-top:8px">1 / 5</div>
+ <div id="gameBody"></div>
+ <div id="feedback" class="feedback"></div>
+ <div class="actions" id="gameActions"></div>
+ <div id="gameResult" class="result hidden"></div>
+</section>
+<footer>Bilimdon Kids Challenge • Natijalar faqat ushbu qurilmada saqlanadi.</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let stats=JSON.parse(localStorage.getItem('bkChallengeStats')||'{"played":0,"correct":0,"stars":0}');
+function updateStats(){$('played').textContent=stats.played;$('correct').textContent=stats.correct;$('totalStars').textContent=stats.stars;$('rate').textContent=stats.played?Math.round(stats.correct/stats.played*100)+'%':'0%';localStorage.setItem('bkChallengeStats',JSON.stringify(stats))}
+updateStats();
+const sets={
+logic:{title:'🔍 Mantiqiy ketma-ketlik',qs:[
+['2, 4, 8, 16, ... Keyingi son qaysi?',['18','24','32','30'],2,'Har safar son 2 baravar bo‘lmoqda. 16 × 2 = 32.'],
+['Dushanba, Chorshanba, Juma, ... Qaysi kun keladi?',['Shanba','Yakshanba','Seshanba','Payshanba'],1,'Kunlar orasida bir kundan tashlab ketilyapti. Keyingisi Yakshanba.'],
+['3, 6, 9, 12, ...',['14','15','16','18'],1,'Har safar 3 qo‘shiladi. 12 + 3 = 15.'],
+['A, C, E, G, ...',['H','I','J','K'],1,'Alifboda bittadan harf tashlab o‘tilgan: A, C, E, G, I.'],
+['1, 4, 9, 16, ...',['20','24','25','36'],2,'Bu sonlar 1×1, 2×2, 3×3, 4×4. Keyingisi 5×5 = 25.']]},
+math:{title:'➗ Matematik sarguzasht',qs:[
+['6 ta qutining har birida 4 tadan qalam bor. Jami nechta qalam?',['10','20','24','28'],2,'6 × 4 = 24 ta qalam.'],
+['48 ta konfet 6 bolaga teng bo‘lindi. Har biriga nechta tegdi?',['6','7','8','9'],2,'48 ÷ 6 = 8.'],
+['Dilshodda 35 000 so‘m bor edi. 12 000 so‘mga daftar, 8 000 so‘mga ruchka oldi. Qancha puli qoldi?',['13 000','15 000','17 000','20 000'],1,'35 000 − 12 000 − 8 000 = 15 000 so‘m.'],
+['Bir avtobusda 28 yo‘lovchi bor edi. Bekatda 9 kishi tushdi, 6 kishi chiqdi. Endi nechta?',['23','25','31','43'],1,'28 − 9 + 6 = 25.'],
+['Bir kitob 7 kunda har kuni 8 betdan o‘qildi. Jami nechta bet?',['48','54','56','64'],2,'7 × 8 = 56 bet.']]},
+read:{title:'📚 Diqqat bilan o‘qi',qs:[
+['Matn: “Malika shanba kuni buvisinikiga bordi. Ular bog‘ga 3 tup olma ko‘chati ekishdi.” Malika qachon bordi?',['Juma','Shanba','Yakshanba','Dushanba'],1,'Matnda Malika shanba kuni borgani aytilgan.'],
+['Yuqoridagi matnga ko‘ra, nechta ko‘chat ekishdi?',['2','3','4','5'],1,'Ular 3 tup olma ko‘chati ekishdi.'],
+['Matn: “Sardor ertalab 20 daqiqa kitob o‘qidi, kechqurun esa 15 daqiqa.” Jami qancha o‘qidi?',['25 daqiqa','30 daqiqa','35 daqiqa','40 daqiqa'],2,'20 + 15 = 35 daqiqa.'],
+['Matn: “Qushlar bahorda uya quradi, tuxum qo‘yadi va bolalarini boqadi.” Qushlar bolalarini nima qiladi?',['Uxlatadi','Boqadi','Suzdiradi','Yashiradi'],1,'Matnda bolalarini boqishi aytilgan.'],
+['Matn: “Daraxtlar havodagi karbonat angidridni yutib, kislorod ajratadi.” Daraxtlar qaysi gazni ajratadi?',['Azot','Kislorod','Bug‘','Vodorod'],1,'Daraxtlar kislorod ajratadi.']]},
+attention:{title:'🎯 Diqqat detektivi',qs:[
+['Qaysi belgi boshqacha?  ★ ★ ★ ☆ ★ ★',['1-belgi','2-belgi','4-belgi','6-belgi'],2,'To‘rtinchi belgi ☆, qolganlari ★.'],
+['Qaysi son boshqacha?  22 • 22 • 23 • 22 • 22',['Birinchi','Ikkinchi','Uchinchi','Beshinchi'],2,'Faqat uchinchi son 23.'],
+['Qaysi so‘z xato yozilgan?',['olma','kitob','maktab','kitop'],3,'To‘g‘ri yozilishi “kitob”.'],
+['Qaysi shaklning burchagi yo‘q?',['Uchburchak','Kvadrat','Doira','To‘rtburchak'],2,'Doirada burchak bo‘lmaydi.'],
+['Qatorni diqqat bilan ko‘r: A B A B A C A B. Qaysi harf bir marta uchraydi?',['A','B','C','Hammasi teng'],2,'C harfi faqat bir marta uchraydi.']]},
+words:{title:'🔤 So‘z ustasi',qs:[
+['“Go‘zal” so‘ziga ma’nodosh so‘zni top.',['Chiroyli','Xunuk','Katta','Tez'],0,'Go‘zal va chiroyli ma’nodosh so‘zlar.'],
+['Qaysi biri fe’l?',['Yashil','Yugurdi','Daftar','Shirin'],1,'“Yugurdi” harakatni bildiradi, demak fe’l.'],
+['“Kitoblar” so‘zida ko‘plik qo‘shimchasi qaysi?',['-lar','-ob','-kit','-ar'],0,'-lar ko‘plik qo‘shimchasi.'],
+['Qaysi gap to‘g‘ri yozilgan?',['men maktabga bordim.','Men maktabga bordim.','Men Maktabga bordim','men Maktabga bordim.'],1,'Gap bosh harf bilan boshlanadi va nuqta bilan tugaydi.'],
+['“Tez” so‘zining zid ma’nosini top.',['Chaqqon','Sekin','Yengil','Baland'],1,'Tez so‘zining zid ma’nosi sekin.']]},
+science:{title:'🌍 Tabiat bilimdoni',qs:[
+['Suv muzlaganda nimaga aylanadi?',['Bug‘ga','Muzga','Tuproqqa','Havoga'],1,'Suv sovuqda muzga aylanadi.'],
+['O‘simlik o‘sishi uchun nimalar kerak?',['Faqat tosh','Suv, yorug‘lik va havo','Faqat qor','Faqat qum'],1,'O‘simlikka suv, yorug‘lik, havo va oziqa kerak.'],
+['Qaysi hayvon sutemizuvchi?',['Baliq','Kapalak','Mushuk','Qurbaqa'],2,'Mushuk bolalarini sut bilan boqadi.'],
+['Yer Quyosh atrofida aylanishi natijasida nima yuz beradi?',['Yil almashadi','Tun birdan yo‘qoladi','Oy yo‘qoladi','Shamol to‘xtaydi'],0,'Yerning Quyosh atrofidagi aylanishi taxminan bir yil davom etadi.'],
+['Magnit qaysi buyumni tortishi mumkin?',['Yog‘och qoshiq','Plastik qopqoq','Temir mix','Qog‘oz'],2,'Magnit temir kabi ayrim metall buyumlarni tortadi.']]}
+};
+let current=null,idx=0,score=0,answered=false,deck=[];
+function goHome(){$('gamePanel').classList.remove('active');$('gameList').classList.remove('hidden');$('gameResult').classList.add('hidden')}
+function startGame(key){current=key;idx=0;score=0;answered=false;deck=sets[key].qs.slice();$('gameList').classList.add('hidden');$('gamePanel').classList.add('active');$('gameTitle').textContent=sets[key].title;$('gameResult').classList.add('hidden');if(key==='memory'){startMemory();return}showQuestion();$('gamePanel').scrollIntoView({behavior:'smooth',block:'start'})}
+function showQuestion(){let q=deck[idx];$('counter').textContent=(idx+1)+' / '+deck.length;$('bar').style.width=(idx/deck.length*100)+'%';$('feedback').className='feedback';$('feedback').textContent='';$('gameActions').innerHTML='';answered=false;
+let extra=current==='read'&&idx<2?'<div class="result"><b>Matn:</b> Malika shanba kuni buvisinikiga bordi. Ular bog‘ga 3 tup olma ko‘chati ekishdi.</div>':current==='read'&&idx>=2&&idx<4?'<div class="result"><b>Matn:</b> Sardor ertalab 20 daqiqa kitob o‘qidi, kechqurun esa 15 daqiqa.</div>':current==='read'?'<div class="result"><b>Matn:</b> Daraxtlar havodagi karbonat angidridni yutib, kislorod ajratadi.</div>':'';
+$('gameBody').innerHTML=extra+'<div class="question">'+q[0]+'</div><div class="answers">'+q[1].map((a,i)=>'<button class="answer" onclick="choose('+i+')">'+a+'</button>').join('')+'</div>'}
+function choose(n){if(answered)return;answered=true;let q=deck[idx],ok=n===q[2];if(ok)score++;$('feedback').className='feedback show '+(ok?'good':'bad');$('feedback').innerHTML=(ok?'✅ Barakalla, to‘g‘ri! ':'💡 Bu safar to‘g‘ri emas. ')+q[3];document.querySelectorAll('.answer').forEach((b,i)=>{b.disabled=true;if(i===q[2])b.style.background='#e3f7ec';else if(i===n&&!ok)b.style.background='#ffebeb'});$('gameActions').innerHTML='<button class="action primary" onclick="nextQuestion()">'+(idx===deck.length-1?'Natijani ko‘rish':'Keyingi savol →')+'</button>'}
+function nextQuestion(){if(idx<deck.length-1){idx++;showQuestion()}else finish()}
+function finish(){stats.played+=deck.length;stats.correct+=score;stats.stars+=score;updateStats();$('bar').style.width='100%';$('counter').textContent='Yakunlandi';$('gameBody').innerHTML='';$('feedback').className='feedback';$('gameActions').innerHTML='<button class="action primary" onclick="startGame(current)">Qayta o‘ynash</button><button class="action secondary" onclick="goHome()">Bosh sahifaga</button>';$('gameResult').classList.remove('hidden');let pct=Math.round(score/deck.length*100);$('gameResult').innerHTML='<h3>🏆 Natijang: '+score+' / '+deck.length+'</h3><p>'+pct+'% to‘g‘ri javob. '+(pct>=80?'Ajoyib natija! Yangi murakkablikka tayyorsan!':pct>=60?'Yaxshi harakat! Yana mashq qilsang, yanada zo‘r bo‘ladi.':'Harakat qilganing uchun rahmat! Javoblarni qayta ko‘rib, yana urinib ko‘r.')+'</p><div class="small">Bu natija faqat shu qurilmada saqlanadi va bolaning umumiy rivojlanish tashxisi hisoblanmaydi.</div>'}
+let memEmojis=['🐸','🚀','🍎','🎈','🐸','🚀','🍎','🎈','🐱','⚽','🌟','🐱','⚽','🌟','🚲','🚲'],memFirst=null,memLock=false,memFound=0,memMoves=0;
+function startMemory(){memFirst=null;memLock=false;memFound=0;memMoves=0;let arr=memEmojis.slice().sort(()=>Math.random()-.5);$('counter').textContent='Juftlarni top';$('bar').style.width='0%';$('feedback').className='feedback';$('gameActions').innerHTML='<span class="small">Bir xil rasmlarni juftlab top. Har bir katakni bos.</span>';$('gameBody').innerHTML='<p class="question" style="text-align:center">Yashirilgan 8 ta juft rasmni top!</p><div class="memory-grid">'+arr.map((e,i)=>'<button class="mem" id="m'+i+'" onclick="flipMem('+i+',\''+e+'\')">❔</button>').join('')+'</div><p class="small" style="text-align:center">Topilgan juft: <b id="found">0</b> / 8</p>';$('gamePanel').scrollIntoView({behavior:'smooth',block:'start'});window.memArr=arr}
+function flipMem(i,e){let el=$('m'+i);if(memLock||el.classList.contains('done')||el.classList.contains('open'))return;el.textContent=e;el.classList.add('open');if(!memFirst){memFirst={i,e};return}memMoves++;if(memFirst.e===e){$('m'+memFirst.i).classList.add('done');el.classList.add('done');$('m'+memFirst.i).classList.remove('open');el.classList.remove('open');memFound++;$('found').textContent=memFound;$('bar').style.width=(memFound/8*100)+'%';memFirst=null;if(memFound===8){stats.played+=8;stats.correct+=8;stats.stars+=8;updateStats();$('feedback').className='feedback show good';$('feedback').textContent='🎉 Barcha juftlarni topding! Urinishlar soni: '+memMoves;$('gameActions').innerHTML='<button class="action primary" onclick="startGame(\'memory\')">Qayta o‘ynash</button><button class="action secondary" onclick="goHome()">Bosh sahifaga</button>'}}else{memLock=true;let first=memFirst;setTimeout(()=>{$('m'+first.i).textContent='❔';$('m'+i).textContent='❔';$('m'+first.i).classList.remove('open');el.classList.remove('open');memFirst=null;memLock=false},750)}}
+</script>
+</body>
+</html>
